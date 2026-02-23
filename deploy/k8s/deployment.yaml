@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lightserve
+  labels:
+    app: lightserve
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lightserve
+  template:
+    metadata:
+      labels:
+        app: lightserve
+    spec:
+      containers:
+        - name: lightserve
+          image: lightserve:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lightserve
+spec:
+  selector:
+    app: lightserve
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
